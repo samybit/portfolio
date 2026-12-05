@@ -73,6 +73,7 @@ interface TimelineItemProps {
   styles: TimelineStyles;
   customRender?: (event: TimelineEvent) => React.ReactNode;
   reverseDirection?: boolean;
+  itemClassName?: string;
 }
 
 const TimelineItem: React.FC<TimelineItemProps> = ({
@@ -87,6 +88,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
   styles,
   customRender,
   reverseDirection,
+  itemClassName = "mb-6",
 }) => {
   const dotStyle: React.CSSProperties = {
     width: styles.dotSize,
@@ -153,7 +155,7 @@ const TimelineItem: React.FC<TimelineItemProps> = ({
         </div>
         <div className="relative z-10 rounded-full border-4" style={dotStyle} />
       </div>
-      <div className={cn("grow", !isLast && "mb-6")}>
+      <div className={cn("grow", !isLast && itemClassName)}>
         {customRender ? (
           customRender(event)
         ) : (
@@ -181,6 +183,7 @@ interface AnimatedTimelineProps {
   onEventClick?: (event: TimelineEvent) => void;
   initialActiveIndex?: number;
   reverseDirection?: boolean;
+  itemClassName?: string;
 }
 
 const defaultStyles: TimelineStyles = {
@@ -204,6 +207,7 @@ export function AnimatedTimeline({
   onEventClick,
   initialActiveIndex,
   reverseDirection = false,
+  itemClassName,
 }: AnimatedTimelineProps) {
   const [state, setState] = useState<{ active: number | null; prev: number | null }>({
     active: initialActiveIndex ?? null,
@@ -256,6 +260,7 @@ export function AnimatedTimeline({
             styles={styles}
             customRender={customEventRender}
             reverseDirection={reverseDirection}
+            itemClassName={itemClassName}
           />
         );
       })}

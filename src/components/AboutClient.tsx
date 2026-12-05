@@ -148,7 +148,9 @@ function SkillKeycap({ item, isNeumorphic }: { item: SkillItemMeta; isNeumorphic
         <div className="flex-1 min-w-0 mx-1.5 relative h-full flex items-center justify-center overflow-hidden">
           <span
             className={`font-mono font-black uppercase transition-all duration-200 transform whitespace-nowrap ${
-              item.name.length > 15
+              item.name.length > 20
+                ? "text-[9.5px] sm:text-[10px] tracking-tighter"
+                : item.name.length > 15
                 ? "text-[10.5px] sm:text-[11.5px] tracking-tighter"
                 : item.name.length > 12
                 ? "text-[11px] sm:text-[12px] tracking-tight"
@@ -327,7 +329,12 @@ export default function AboutClient({ dict, footerDict, locale }: { dict: Record
       items: [
         { name: "Docker", role: "Containerization", color: "#2496ed", iconUrl: "/skills/docker.svg", url: "https://docs.docker.com/" },
         { name: "Kubernetes", role: "Cluster Orchestration", color: "#326ce5", iconUrl: "/skills/kubernetes.svg", url: "https://kubernetes.io/docs/" },
-        { name: "Jenkins", role: "CI/CD Automation", color: "#d24939", iconUrl: "/skills/jenkins.svg", url: "https://www.jenkins.io/doc/" },
+        { name: "Terraform", role: "Infrastructure as Code", color: "#7b42bc", iconUrl: "/skills/terraform.svg", url: "https://developer.hashicorp.com/terraform/docs" },
+        { name: "Ansible", role: "Config Automation", color: "#ee0000", iconUrl: "/skills/ansible.svg", url: "https://docs.ansible.com/" },
+        { name: "Jenkins", role: "Build & Deploy", color: "#d24939", iconUrl: "/skills/jenkins.svg", url: "https://www.jenkins.io/doc/" },
+        { name: "CI/CD", role: "Delivery Pipelines", color: "#06b6d4", iconUrl: "/skills/cicd.svg", url: "https://docs.github.com/en/actions" },
+        { name: "GitOps (Argo CD)", role: "Declarative Delivery", color: "#ef7b4d", iconUrl: "/skills/gitops.svg", url: "https://argo-cd.readthedocs.io/" },
+        { name: "Cloud (AWS, Azure, GCP)", role: "Multi-Cloud Infra", color: "#38bdf8", iconUrl: "/skills/cloud.svg", url: "https://docs.aws.amazon.com/" },
         { name: "Linux OS", role: "Server Kernel", color: "#fcc624", iconUrl: "/skills/linux.svg", url: "https://docs.kernel.org/" },
         { name: "Nexus Repo", role: "Artifact Registry", color: "#1c77c3", iconUrl: "/skills/nexus.svg", url: "https://help.sonatype.com/en/nexus-repository.html" },
       ]
@@ -468,19 +475,16 @@ export default function AboutClient({ dict, footerDict, locale }: { dict: Record
             </div>
 
             <AnimatedTimeline
-              events={[{ id: "1", title: "" }, { id: "2", title: "" }, { id: "3", title: "" }]}
+              events={[{ id: "1", title: "" }, { id: "2", title: "" }, { id: "3", title: "" }, { id: "4", title: "" }]}
               styles={timelineStyles}
               className="py-0 my-0"
+              itemClassName="mb-3"
               reverseDirection={true}
               customEventRender={(event) => {
                 if (event.id === "1") {
                   return (
-                    <a
-                      onClick={(e) => {
-                        e.preventDefault();
-                        showToast(dict?.notOnline || "MERN Stack certificate is not online yet.");
-                      }}
-                      className={`group block border-s-8 ps-4 pe-3 py-1.5 transition-all cursor-pointer w-full text-left rtl:text-right ${
+                    <div
+                      className={`group block border-s-8 ps-4 pe-3 py-1 transition-all w-full text-left rtl:text-right ${
                         isNeumorphic
                           ? "border-[#a3b1c6] hover:bg-[#d1d9e6] hover:text-[#1e293b] active:bg-[#d1d9e6] active:text-[#1e293b]"
                           : "border-black hover:bg-black hover:text-white active:bg-black active:text-white"
@@ -488,10 +492,37 @@ export default function AboutClient({ dict, footerDict, locale }: { dict: Record
                     >
                       <div className="flex justify-between items-center w-full min-w-0">
                         <div className="min-w-0 flex-1">
-                          <h3 className="text-2xl font-black uppercase leading-tight">{dict?.mernStack || "MERN Stack & Gen AI"}</h3>
-                          <div className="flex items-center gap-3 mt-1">
-                            <p className="text-lg font-bold text-zinc-500 group-hover:text-zinc-300 group-active:text-zinc-300 uppercase leading-none whitespace-nowrap">ITI (MCIT)</p>
-                            <span className="text-lg font-bold text-zinc-600 group-hover:text-zinc-400 group-active:text-zinc-400 transition-colors leading-none whitespace-nowrap">
+                          <h3 className="text-xl font-black uppercase leading-tight">{dict?.barqIntern || "DevOps Engineering Intern"}</h3>
+                          <div className="flex items-center gap-3 mt-0.5">
+                            <p className="text-base font-bold text-zinc-500 group-hover:text-zinc-300 group-active:text-zinc-300 uppercase leading-none whitespace-nowrap">{dict?.barqCompany || "BARQ Systems"}</p>
+                            <span className="text-base font-bold text-zinc-600 group-hover:text-zinc-400 group-active:text-zinc-400 transition-colors leading-none whitespace-nowrap">
+                              {"// 2026"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
+                if (event.id === "2") {
+                  return (
+                    <a
+                      onClick={(e) => {
+                        e.preventDefault();
+                        showToast(dict?.notOnline || "MERN Stack certificate is not online yet.");
+                      }}
+                      className={`group block border-s-8 ps-4 pe-3 py-1 transition-all cursor-pointer w-full text-left rtl:text-right ${
+                        isNeumorphic
+                          ? "border-[#a3b1c6] hover:bg-[#d1d9e6] hover:text-[#1e293b] active:bg-[#d1d9e6] active:text-[#1e293b]"
+                          : "border-black hover:bg-black hover:text-white active:bg-black active:text-white"
+                      }`}
+                    >
+                      <div className="flex justify-between items-center w-full min-w-0">
+                        <div className="min-w-0 flex-1">
+                          <h3 className="text-xl font-black uppercase leading-tight">{dict?.mernStack || "MERN Stack & Gen AI"}</h3>
+                          <div className="flex items-center gap-3 mt-0.5">
+                            <p className="text-base font-bold text-zinc-500 group-hover:text-zinc-300 group-active:text-zinc-300 uppercase leading-none whitespace-nowrap">ITI (MCIT)</p>
+                            <span className="text-base font-bold text-zinc-600 group-hover:text-zinc-400 group-active:text-zinc-400 transition-colors leading-none whitespace-nowrap">
                               {"// 2026"}
                             </span>
                           </div>
@@ -500,13 +531,13 @@ export default function AboutClient({ dict, footerDict, locale }: { dict: Record
                     </a>
                   );
                 }
-                if (event.id === "2") {
+                if (event.id === "3") {
                   return (
                     <a
                       href="https://cs50.harvard.edu/certificates/09d4b4ad-f9dd-4cf3-a1dc-7385742119f9"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group block border-s-8 ps-4 pe-3 py-1.5 transition-all cursor-pointer w-full text-left rtl:text-right ${
+                      className={`group block border-s-8 ps-4 pe-3 py-1 transition-all cursor-pointer w-full text-left rtl:text-right ${
                         isNeumorphic
                           ? "border-[#a3b1c6] hover:bg-[#d1d9e6] hover:text-[#1e293b] active:bg-[#d1d9e6] active:text-[#1e293b]"
                           : "border-black hover:bg-black hover:text-white active:bg-black active:text-white"
@@ -514,27 +545,27 @@ export default function AboutClient({ dict, footerDict, locale }: { dict: Record
                     >
                       <div className="flex justify-between items-center w-full min-w-0">
                         <div className="min-w-0 flex-1">
-                          <h3 className="text-2xl font-black uppercase leading-tight">{dict?.cs50 || "CS50x"}</h3>
-                          <div className="flex items-center gap-3 mt-1">
-                            <p className="text-lg font-bold text-zinc-500 group-hover:text-zinc-300 group-active:text-zinc-300 uppercase leading-none whitespace-nowrap">edX (Harvard)</p>
-                            <span className="text-lg font-bold text-zinc-600 group-hover:text-zinc-400 group-active:text-zinc-400 transition-colors leading-none whitespace-nowrap">
+                          <h3 className="text-xl font-black uppercase leading-tight">{dict?.cs50 || "CS50x"}</h3>
+                          <div className="flex items-center gap-3 mt-0.5">
+                            <p className="text-base font-bold text-zinc-500 group-hover:text-zinc-300 group-active:text-zinc-300 uppercase leading-none whitespace-nowrap">edX (Harvard)</p>
+                            <span className="text-base font-bold text-zinc-600 group-hover:text-zinc-400 group-active:text-zinc-400 transition-colors leading-none whitespace-nowrap">
                               {"// 2025"}
                             </span>
                           </div>
                         </div>
-                        <ExternalLink size={24} className="opacity-0 group-hover:opacity-100 group-active:opacity-100 rtl:translate-x-4 ltr:-translate-x-4 group-hover:translate-x-0 group-active:translate-x-0 transition-all duration-300 ms-3 me-1 shrink-0" />
+                        <ExternalLink size={20} className="opacity-0 group-hover:opacity-100 group-active:opacity-100 rtl:translate-x-4 ltr:-translate-x-4 group-hover:translate-x-0 group-active:translate-x-0 transition-all duration-300 ms-3 me-1 shrink-0" />
                         <span className="sr-only">{dict?.newTab || " (opens in a new tab)"}</span>
                       </div>
                     </a>
                   );
                 }
-                if (event.id === "3") {
+                if (event.id === "4") {
                   return (
                     <a
                       href="https://i.ibb.co/ynPJ6szk/FWD-data-Certificate.png"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`group block border-s-8 ps-4 pe-3 py-1.5 transition-all cursor-pointer w-full text-left rtl:text-right ${
+                      className={`group block border-s-8 ps-4 pe-3 py-1 transition-all cursor-pointer w-full text-left rtl:text-right ${
                         isNeumorphic
                           ? "border-[#a3b1c6] hover:bg-[#d1d9e6] hover:text-[#1e293b] active:bg-[#d1d9e6] active:text-[#1e293b]"
                           : "border-black hover:bg-black hover:text-white active:bg-black active:text-white"
@@ -542,10 +573,10 @@ export default function AboutClient({ dict, footerDict, locale }: { dict: Record
                     >
                       <div className="flex justify-between items-center w-full min-w-0">
                         <div className="min-w-0 flex-1">
-                          <h3 className="text-2xl font-black uppercase leading-tight">{dict?.dataAnalysis || "Data Analysis"}</h3>
-                          <div className="flex items-center gap-3 mt-1">
-                            <p className="text-lg font-bold text-zinc-500 group-hover:text-zinc-300 group-active:text-zinc-300 uppercase leading-none whitespace-nowrap">Egypt FWD (MCIT)</p>
-                            <span className="text-lg font-bold text-zinc-600 group-hover:text-zinc-400 group-active:text-zinc-400 transition-colors leading-none whitespace-nowrap">
+                          <h3 className="text-xl font-black uppercase leading-tight">{dict?.dataAnalysis || "Data Analysis"}</h3>
+                          <div className="flex items-center gap-3 mt-0.5">
+                            <p className="text-base font-bold text-zinc-500 group-hover:text-zinc-300 group-active:text-zinc-300 uppercase leading-none whitespace-nowrap">Egypt FWD (MCIT)</p>
+                            <span className="text-base font-bold text-zinc-600 group-hover:text-zinc-400 group-active:text-zinc-400 transition-colors leading-none whitespace-nowrap">
                               {"// 2021"}
                             </span>
                           </div>

@@ -6,7 +6,7 @@
 const stack = [
   { category: "Frontend & Design", tech: ["Next.js", "React", "Angular", "TypeScript", "Tailwind CSS"] },
   { category: "Backend & Database", tech: ["NestJS", "Express.js", "Python", "Flask", "Postgres", "MongoDB"] },
-  { category: "Architecture & DevOps", tech: ["Docker", "Kubernetes", "Jenkins", "Linux OS", "Nexus Repo"] },
+  { category: "Architecture & DevOps", tech: ["Docker", "Kubernetes", "Terraform", "Ansible", "Jenkins", "CI/CD", "GitOps (Argo CD)", "Cloud (AWS, Azure, GCP)", "Linux OS", "Nexus Repo"] },
   { category: "API & Testing", tech: ["Postman", "Jest", "Selenium", "BeautifulSoup", "REST APIs", "GraphQL"] },
   { category: "Agile & Collab", tech: ["Git", "Jira", "Trello", "Notion", "Slack"] },
   { category: "AI & Engineering", tech: ["RAG Pipelines", "LLM Fine-Tuning", "Prompt Engineering"] },
@@ -125,6 +125,7 @@ export default function ReaderModeView({ dict, locale, onExit }: ReaderModeViewP
         <section style={{ marginBottom: "3rem" }}>
           <h2 style={headingStyle}>Certifications</h2>
           <ul style={listStyle}>
+            <li>{about.barqIntern || "DevOps Engineering Intern"} — {about.barqCompany || "BARQ Systems"} (2026)</li>
             <li>{about.mernStack || "Web Dev & Gen AI"}</li>
             <li>{about.cs50 || "CS50x (Harvard)"}</li>
             <li>{about.dataAnalysis || "Data Analysis"}</li>
